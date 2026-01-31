@@ -19,14 +19,13 @@ export function RootNavigator() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName="Signup"
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
           headerTitleStyle: { fontWeight: '600', fontSize: 18 },
-          animation: 'slide_from_right',
         }}
       >
         <Stack.Screen

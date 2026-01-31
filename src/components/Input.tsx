@@ -41,15 +41,16 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: '600',
     color: colors.text,
     marginBottom: spacing.xs,
+    letterSpacing: 0.2,
   },
   input: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.backgroundWarm,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 12,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
     fontSize: 16,
@@ -57,10 +58,12 @@ const styles = StyleSheet.create({
   },
   inputError: {
     borderColor: colors.error,
+    borderWidth: 1.5,
   },
   errorText: {
     fontSize: 12,
     color: colors.error,
     marginTop: spacing.xs,
+    fontWeight: '500',
   },
 });

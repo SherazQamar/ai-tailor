@@ -44,15 +44,16 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
   if (sent) {
     return (
       <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <View style={styles.headerBand} />
         <View style={styles.sentContainer}>
           <TouchableOpacity
             style={styles.backButton}
             onPress={() => navigation.goBack()}
             activeOpacity={0.7}
           >
-            <Text style={styles.backText}>← Back</Text>
+            <Text style={styles.backTextWhite}>← Back</Text>
           </TouchableOpacity>
-          <Card style={styles.sentCard} padding="lg">
+          <Card style={styles.sentCard} padding="lg" variant="accent">
             <Text style={styles.sentIcon}>✉️</Text>
             <Text style={styles.sentTitle}>Check your email</Text>
             <Text style={styles.sentMessage}>
@@ -77,6 +78,7 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <View style={styles.headerBand} />
       <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -91,7 +93,7 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
             onPress={() => navigation.goBack()}
             activeOpacity={0.7}
           >
-            <Text style={styles.backText}>← Back</Text>
+            <Text style={styles.backTextWhite}>← Back</Text>
           </TouchableOpacity>
 
           <View style={styles.header}>
@@ -101,7 +103,7 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
             </Text>
           </View>
 
-          <Card>
+          <Card variant="accent">
             <Input
               label="Email"
               placeholder="you@example.com"
@@ -129,6 +131,16 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
+  headerBand: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 120,
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
   keyboardView: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
@@ -137,9 +149,10 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   backButton: { alignSelf: 'flex-start', marginBottom: spacing.lg },
-  backText: { fontSize: 16, color: colors.primary, fontWeight: '600' },
+  backText: { fontSize: 16, color: colors.primary, fontWeight: '700' },
+  backTextWhite: { fontSize: 16, color: colors.surface, fontWeight: '700' },
   header: { marginBottom: spacing.xl },
-  title: { fontSize: 24, fontWeight: '700', color: colors.text, marginBottom: spacing.xs },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
   subtitle: { fontSize: 15, color: colors.textSecondary },
   submitButton: { marginTop: spacing.sm },
   sentContainer: {

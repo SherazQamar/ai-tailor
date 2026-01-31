@@ -46,6 +46,7 @@ export function SignupTailorScreen({ navigation }: SignupTailorScreenProps) {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <View style={styles.headerBand} />
       <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -60,7 +61,7 @@ export function SignupTailorScreen({ navigation }: SignupTailorScreenProps) {
             onPress={() => navigation.goBack()}
             activeOpacity={0.7}
           >
-            <Text style={styles.backText}>← Back</Text>
+            <Text style={styles.backTextWhite}>← Back</Text>
           </TouchableOpacity>
 
           <View style={styles.header}>
@@ -68,7 +69,7 @@ export function SignupTailorScreen({ navigation }: SignupTailorScreenProps) {
             <Text style={styles.subtitle}>Create your tailor profile</Text>
           </View>
 
-          <Card>
+          <Card variant="accent">
             <Input
               label="Full name"
               placeholder="John Doe"
@@ -131,10 +132,20 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.xxl,
   },
+  headerBand: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 120,
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
   backButton: { alignSelf: 'flex-start', marginBottom: spacing.lg },
-  backText: { fontSize: 16, color: colors.primary, fontWeight: '600' },
+  backTextWhite: { fontSize: 16, color: colors.surface, fontWeight: '700' },
   header: { marginBottom: spacing.xl },
-  title: { fontSize: 24, fontWeight: '700', color: colors.text, marginBottom: spacing.xs },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
   subtitle: { fontSize: 15, color: colors.textSecondary },
   submitButton: { marginTop: spacing.sm },
 });

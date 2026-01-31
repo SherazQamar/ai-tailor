@@ -14,6 +14,7 @@ import { colors, spacing } from '../theme';
 export function SignupScreen({ navigation }: SignupScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <View style={styles.headerBand} />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -27,8 +28,9 @@ export function SignupScreen({ navigation }: SignupScreenProps) {
         </TouchableOpacity>
 
         <View style={styles.header}>
-          <Text style={styles.title}>Create account</Text>
-          <Text style={styles.subtitle}>Choose how you want to join</Text>
+          <Text style={styles.badge}>Get Started</Text>
+          <Text style={styles.title}>Create your account</Text>
+          <Text style={styles.subtitle}>Choose how you want to join our community</Text>
         </View>
 
         <View style={styles.options}>
@@ -36,28 +38,32 @@ export function SignupScreen({ navigation }: SignupScreenProps) {
             onPress={() => navigation.navigate('SignupTailor')}
             style={styles.optionCard}
             padding="lg"
+            variant="elevated"
           >
             <View style={[styles.iconCircle, styles.tailorIcon]}>
               <Text style={styles.iconText}>✂️</Text>
             </View>
             <Text style={styles.optionTitle}>Sign up as Tailor</Text>
             <Text style={styles.optionDesc}>
-              Offer your tailoring services to customers
+              Offer your tailoring services and grow your business
             </Text>
+            <Text style={styles.optionCta}>Get started →</Text>
           </Card>
 
           <Card
             onPress={() => navigation.navigate('SignupUser')}
-            style={styles.optionCard}
+            style={[styles.optionCard, { marginTop: spacing.md }]}
             padding="lg"
+            variant="elevated"
           >
             <View style={[styles.iconCircle, styles.userIcon]}>
               <Text style={styles.iconText}>👤</Text>
             </View>
             <Text style={styles.optionTitle}>Sign up as User</Text>
             <Text style={styles.optionDesc}>
-              Find tailors and get your clothes tailored
+              Find skilled tailors and get your clothes tailored perfectly
             </Text>
+            <Text style={styles.optionCta}>Get started →</Text>
           </Card>
         </View>
 
@@ -77,6 +83,16 @@ export function SignupScreen({ navigation }: SignupScreenProps) {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
+  headerBand: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 140,
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: spacing.lg,
@@ -86,54 +102,76 @@ const styles = StyleSheet.create({
   backButton: {
     alignSelf: 'flex-start',
     marginBottom: spacing.lg,
+    padding: spacing.xs,
   },
   backText: {
     fontSize: 16,
-    color: colors.primary,
+    color: colors.surface,
     fontWeight: '600',
   },
   header: { marginBottom: spacing.xl },
-  title: {
-    fontSize: 24,
+  badge: {
+    fontSize: 13,
     fontWeight: '700',
+    color: colors.primary,
+    backgroundColor: colors.backgroundWarm,
+    alignSelf: 'flex-start',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: 6,
+    marginBottom: spacing.sm,
+    overflow: 'hidden',
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '800',
     color: colors.text,
     marginBottom: spacing.xs,
+    letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: colors.textSecondary,
+    lineHeight: 24,
   },
-  options: { gap: spacing.md },
+  options: {},
   optionCard: {
     marginBottom: spacing.md,
   },
   iconCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 60,
+    height: 60,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.md,
   },
-  tailorIcon: { backgroundColor: 'rgba(15, 118, 110, 0.12)' },
-  userIcon: { backgroundColor: 'rgba(100, 116, 139, 0.15)' },
-  iconText: { fontSize: 28 },
+  tailorIcon: { backgroundColor: 'rgba(194, 65, 12, 0.12)' },
+  userIcon: { backgroundColor: 'rgba(120, 113, 108, 0.15)' },
+  iconText: { fontSize: 30 },
   optionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 20,
+    fontWeight: '700',
     color: colors.text,
     marginBottom: spacing.xs,
   },
   optionDesc: {
-    fontSize: 14,
+    fontSize: 15,
     color: colors.textSecondary,
-    lineHeight: 20,
+    lineHeight: 22,
+    marginBottom: spacing.sm,
+  },
+  optionCta: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: colors.primary,
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: spacing.xl,
+    paddingVertical: spacing.lg,
   },
   footerText: { fontSize: 15, color: colors.textSecondary },
-  link: { fontSize: 15, fontWeight: '600', color: colors.primary },
+  link: { fontSize: 15, fontWeight: '700', color: colors.primary },
 });

@@ -40,6 +40,7 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <View style={styles.headerBand} />
       <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -55,7 +56,7 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
             <Text style={styles.subtitle}>Sign in to continue</Text>
           </View>
 
-          <Card style={styles.formCard}>
+          <Card style={styles.formCard} variant="accent">
             <Input
               label="Email"
               placeholder="you@example.com"
@@ -111,6 +112,16 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
+  headerBand: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 200,
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
   keyboardView: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
@@ -120,20 +131,21 @@ const styles = StyleSheet.create({
   },
   header: { marginBottom: spacing.xl },
   logo: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: colors.primary,
-    marginBottom: spacing.sm,
+    fontSize: 36,
+    fontWeight: '800',
+    color: colors.surface,
+    marginBottom: spacing.xs,
+    letterSpacing: -0.5,
   },
   title: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: '700',
-    color: colors.text,
+    color: colors.surface,
     marginBottom: spacing.xs,
   },
   subtitle: {
-    fontSize: 15,
-    color: colors.textSecondary,
+    fontSize: 16,
+    color: 'rgba(255,255,255,0.9)',
   },
   formCard: {
     marginBottom: spacing.lg,
@@ -146,10 +158,10 @@ const styles = StyleSheet.create({
   forgotText: {
     fontSize: 14,
     color: colors.primary,
-    fontWeight: '500',
+    fontWeight: '700',
   },
   submitButton: { marginTop: spacing.xs },
-  signupSection: { marginTop: spacing.md },
+  signupSection: { marginTop: spacing.lg },
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -164,12 +176,14 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.md,
     fontSize: 14,
     color: colors.textSecondary,
+    fontWeight: '500',
   },
   signupPrompt: {
-    fontSize: 15,
+    fontSize: 16,
     color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: spacing.md,
+    fontWeight: '500',
   },
   signupButton: {},
 });
