@@ -1,1 +1,10 @@
-export type { AuthStackParamList, LoginScreenProps, SignupScreenProps } from './navigation';
+export type {
+  AuthStackParamList,
+  LoginScreenProps,
+  SignupScreenProps,
+  SignupTailorScreenProps,
+  SignupUserScreenProps,
+  ForgotPasswordScreenProps,
+  ResetPasswordScreenProps,
+  HomeScreenProps,
+} from './navigation';

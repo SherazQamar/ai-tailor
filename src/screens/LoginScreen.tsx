@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { LoginScreenProps } from '../types';
-import { Input, Button } from '../components';
+import { Input, Button, Card } from '../components';
 import { colors, spacing } from '../theme';
 
 export function LoginScreen({ navigation }: LoginScreenProps) {
@@ -24,7 +24,7 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
     if (!email.trim()) next.email = 'Email is required';
     else if (!/\S+@\S+\.\S+/.test(email)) next.email = 'Enter a valid email';
     if (!password) next.password = 'Password is required';
-    else if (password.length < 6) next.password = 'Password must be at least 6 characters';
+    else if (password.length < 6) next.password = 'At least 6 characters';
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -32,9 +32,9 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
   const handleLogin = () => {
     if (!validate()) return;
     setLoading(true);
-    // TODO: Replace with real auth API
     setTimeout(() => {
       setLoading(false);
+      navigation.replace('Home');
     }, 1000);
   };
 
@@ -43,7 +43,6 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
       <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -51,11 +50,12 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
+            <Text style={styles.logo}>Tailor</Text>
             <Text style={styles.title}>Welcome back</Text>
-            <Text style={styles.subtitle}>Sign in to your account</Text>
+            <Text style={styles.subtitle}>Sign in to continue</Text>
           </View>
 
-          <View style={styles.form}>
+          <Card style={styles.formCard}>
             <Input
               label="Email"
               placeholder="you@example.com"
@@ -74,22 +74,34 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
               secureTextEntry
               error={errors.password}
             />
+            <TouchableOpacity
+              style={styles.forgotLink}
+              onPress={() => navigation.navigate('ForgotPassword')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.forgotText}>Forgot password?</Text>
+            </TouchableOpacity>
             <Button
               title="Sign in"
               onPress={handleLogin}
               loading={loading}
               style={styles.submitButton}
             />
-          </View>
+          </Card>
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
-            <TouchableOpacity
+          <View style={styles.signupSection}>
+            <View style={styles.divider}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>or</Text>
+              <View style={styles.dividerLine} />
+            </View>
+            <Text style={styles.signupPrompt}>New to Tailor?</Text>
+            <Button
+              title="Create account"
               onPress={() => navigation.navigate('Signup')}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.link}>Sign up</Text>
-            </TouchableOpacity>
+              variant="outline"
+              style={styles.signupButton}
+            />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -98,51 +110,66 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  keyboardView: {
-    flex: 1,
-  },
+  safeArea: { flex: 1, backgroundColor: colors.background },
+  keyboardView: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xxl,
-    paddingBottom: spacing.xl,
+    paddingTop: spacing.xl,
+    paddingBottom: spacing.xxl,
   },
-  header: {
-    marginBottom: spacing.xl,
+  header: { marginBottom: spacing.xl },
+  logo: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: colors.primary,
+    marginBottom: spacing.sm,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.text,
     marginBottom: spacing.xs,
   },
   subtitle: {
-    fontSize: 16,
-    color: colors.textSecondary,
-  },
-  form: {
-    marginBottom: spacing.xl,
-  },
-  submitButton: {
-    marginTop: spacing.sm,
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 'auto',
-  },
-  footerText: {
     fontSize: 15,
     color: colors.textSecondary,
   },
-  link: {
-    fontSize: 15,
-    fontWeight: '600',
+  formCard: {
+    marginBottom: spacing.lg,
+  },
+  forgotLink: {
+    alignSelf: 'flex-end',
+    marginTop: -spacing.sm,
+    marginBottom: spacing.md,
+  },
+  forgotText: {
+    fontSize: 14,
     color: colors.primary,
+    fontWeight: '500',
   },
+  submitButton: { marginTop: spacing.xs },
+  signupSection: { marginTop: spacing.md },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.lg,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: colors.border,
+  },
+  dividerText: {
+    marginHorizontal: spacing.md,
+    fontSize: 14,
+    color: colors.textSecondary,
+  },
+  signupPrompt: {
+    fontSize: 15,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
+  signupButton: {},
 });

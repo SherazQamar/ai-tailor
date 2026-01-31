@@ -1,17 +1,19 @@
 /**
- * App color palette - single source of truth for theming
+ * App color palette - refined, simple & beautiful
  */
 export const colors = {
-  primary: '#2563eb',
-  primaryDark: '#1d4ed8',
+  primary: '#0f766e',
+  primaryDark: '#0d5c56',
+  primaryLight: '#14b8a6',
   secondary: '#64748b',
-  background: '#f8fafc',
+  background: '#fafafa',
   surface: '#ffffff',
-  text: '#0f172a',
-  textSecondary: '#475569',
+  text: '#1e293b',
+  textSecondary: '#64748b',
   border: '#e2e8f0',
   error: '#dc2626',
-  success: '#16a34a',
+  success: '#059669',
+  accent: '#f59e0b',
 } as const;
 
 export type ColorKey = keyof typeof colors;
